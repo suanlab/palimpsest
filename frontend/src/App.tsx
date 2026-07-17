@@ -32,6 +32,9 @@ const PaperDetail = lazy(() =>
 const CitationExplorer = lazy(() =>
   import("./views/CitationExplorer").then((m) => ({ default: m.CitationExplorer }))
 );
+const PublisherRisk = lazy(() =>
+  import("./views/PublisherRisk").then((m) => ({ default: m.PublisherRisk }))
+);
 const Help = lazy(() =>
   import("./views/Help").then((m) => ({ default: m.Help }))
 );
@@ -119,6 +122,14 @@ element={
           element={
             <Suspense fallback={<ViewFallback />}>
               <CitationExplorer />
+            </Suspense>
+          }
+        />
+        <Route
+          path="publisher-risk"
+          element={
+            <Suspense fallback={<ViewFallback />}>
+              <PublisherRisk />
             </Suspense>
           }
         />

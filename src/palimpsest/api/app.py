@@ -20,6 +20,7 @@ from palimpsest.api.dependencies import (
 )
 from palimpsest.api.routes.export import router as export_router
 from palimpsest.api.routes.graph import router as graph_router
+from palimpsest.api.routes.publisher import router as publisher_router
 from palimpsest.api.routes.search import router as search_router
 from palimpsest.utils.config import settings
 
@@ -56,9 +57,12 @@ def create_app() -> FastAPI:
     """
 
     app = FastAPI(
-        title="SuanAI SciGraph API",
-        description="REST API for bibliographic graph exploration.",
-        version="0.1.0",
+        title="Palimpsest API",
+        description=(
+            "REST API for bibliographic graph exploration and the "
+            "Citation Palimpsests science-of-science studies."
+        ),
+        version="0.3.0",
         lifespan=lifespan,
     )
 
@@ -162,6 +166,7 @@ def create_app() -> FastAPI:
     app.include_router(graph_router, prefix="/api")
     app.include_router(search_router, prefix="/api")
     app.include_router(export_router, prefix="/api")
+    app.include_router(publisher_router, prefix="/api")
 
     if FRONTEND_DIST.is_dir():
         app.mount(

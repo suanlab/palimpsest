@@ -161,6 +161,64 @@ export function fetchRetractionStats(
   return fetchJson<RetractionStatsResponse>("/api/graph/retraction-stats", signal);
 }
 
+export interface PublisherRiskRow {
+  publisher: string;
+  cum_retractions: number;
+  last1_retractions: number;
+  growth_3y: number;
+  mill_frac_3y: number;
+  ai_frac_3y: number;
+  median_lag_3y: number;
+  risk_lr: number;
+  risk_gb: number;
+  risk_avg: number;
+}
+
+export interface PublisherRiskResponse {
+  definitions: {
+    event: string;
+    train_window: [number, number];
+    test_window: [number, number];
+  };
+  n_publishers_evaluated: number;
+  n_test_events: number;
+  lr_test_roc_auc: number;
+  gb_test_roc_auc: number;
+  gb_test_pr_auc: number;
+  lr_coefficients: Record<string, number>;
+  gb_feature_importances: Record<string, number>;
+  top_15_risk_2025: PublisherRiskRow[];
+  interpretation: string;
+}
+
+export function fetchPublisherRiskScores(
+  signal?: AbortSignal,
+): Promise<PublisherRiskResponse> {
+  return fetchJson<PublisherRiskResponse>("/api/publisher/risk-scores", signal);
+}
+
+export interface CartelCommunity {
+  community_id: number;
+  size: number;
+  density: number;
+  edges: number;
+}
+
+export interface CitationCartelResponse {
+  density_ratio_mill_to_nonmill: number;
+  n_cartels_mill: number;
+  n_cartels_nonmill: number;
+  cartels_mill_top10: CartelCommunity[];
+  cartels_nonmill_top10: CartelCommunity[];
+  interpretation: string;
+}
+
+export function fetchCitationCartels(
+  signal?: AbortSignal,
+): Promise<CitationCartelResponse> {
+  return fetchJson<CitationCartelResponse>("/api/publisher/cartels", signal);
+}
+
 export function fetchFieldYearlyExport(
   field: string,
   signal?: AbortSignal,

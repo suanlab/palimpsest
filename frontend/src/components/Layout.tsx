@@ -91,7 +91,7 @@ export function Layout() {
                 </svg>
               </div>
               <span className="font-[Outfit] text-sm font-semibold text-white">
-                SuanAI SciGraph
+                Palimpsest
               </span>
             </div>
           </div>

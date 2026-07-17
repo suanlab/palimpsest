@@ -201,10 +201,11 @@ export function Dashboard() {
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="font-[Outfit] text-3xl font-bold text-white tracking-tight">
-            SuanAI SciGraph
+            Palimpsest
           </h1>
           <p className="font-[Outfit] text-sm text-gray-500 mt-1">
-            Science of Science research platform
+            Science-of-science research platform · the engine behind the{" "}
+            <em>Citation Palimpsests</em> studies
           </p>
         </div>
 
@@ -336,6 +337,12 @@ export function Dashboard() {
                   desc: "Side-by-side field metrics",
                   path: "/field-comparison",
                   color: "#2ed573",
+                },
+                {
+                  label: "Publisher Risk",
+                  desc: "Paper-mill early-warning scores",
+                  path: "/publisher-risk",
+                  color: "#ffa502",
                 },
               ].map((item) => (
                 <button

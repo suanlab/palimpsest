@@ -67,6 +67,16 @@ const NAV_ITEMS = [
     ),
   },
   {
+    to: "/publisher-risk",
+    label: "Publisher Risk",
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+        <title>Publisher Risk</title>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+      </svg>
+    ),
+  },
+  {
     to: "/explore",
     label: "Citation Explorer",
     icon: (
@@ -176,16 +186,16 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#a855f7] flex items-center justify-center">
             <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-              <title>SciGraph logo</title>
+              <title>Palimpsest logo</title>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
             </svg>
           </div>
           <div>
             <h1 className="font-[Outfit] text-base font-semibold text-white tracking-tight">
-              SuanAI
+              Palimpsest
             </h1>
             <p className="font-[Outfit] text-[11px] text-gray-500 tracking-widest uppercase">
-              SciGraph
+              Science of Science
             </p>
           </div>
         </div>
@@ -224,7 +234,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="p-4 border-t border-[#2a2a4a]">
         <p className="font-[JetBrains_Mono] text-[10px] text-gray-600 text-center">
-          v0.2.0 - SuanAI SciGraph
+          v0.3.0 · Palimpsest
         </p>
       </div>
     </aside>

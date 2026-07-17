@@ -69,3 +69,6 @@ PLAN.md
 .claude/
 .omc/
 .mcp.json
+
+# Local backup tarballs (scripts/backup.sh)
+backups/
