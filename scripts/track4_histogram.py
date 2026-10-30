@@ -7,6 +7,10 @@ from these histograms, so follow-up analyses never rescan paper_features.parquet
 Samples are nested: all > doi (has DOI) > article (DOI, >=1 indexed reference)
 > article_strict (DOI, >=10 indexed references).
 
+When work_types.parquet (track4_work_types.py) exists, each row also carries
+`oa_type`: the OpenAlex work type ('article', 'review', ...; 'paratext' when
+is_paratext; '?' when the work is missing from the raw snapshot).
+
 Usage:
     uv run python scripts/track4_histogram.py
 """
@@ -33,6 +37,12 @@ def main() -> None:
     con.execute("SET memory_limit='36GB'; SET threads=48")
     feats = OUT_DIR / "paper_features.parquet"
     out = OUT_DIR / "citation_histogram.parquet"
+    types = OUT_DIR / "work_types.parquet"
+    if types.exists():
+        type_expr = "CASE WHEN t.is_paratext THEN 'paratext' ELSE coalesce(t.type, '?') END"
+        join = f"LEFT JOIN '{types}' t USING (id)"
+    else:
+        type_expr, join = "'?'", ""
     con.execute(
         f"""
         COPY (
@@ -41,14 +51,15 @@ def main() -> None:
                        CASE WHEN has_doi AND outdeg >= 10 THEN 3
                             WHEN has_doi AND outdeg >= 1 THEN 2
                             WHEN has_doi THEN 1 ELSE 0 END AS level,
+                       {type_expr} AS oa_type,
                        indeg_5y, indeg_10y
-                FROM '{feats}'
+                FROM '{feats}' {join}
             )
-            SELECT 'indeg_10y' AS window, level, field, year, indeg_10y AS c,
+            SELECT 'indeg_10y' AS window, level, oa_type, field, year, indeg_10y AS c,
                    count(*) AS k
             FROM f WHERE year <= 2013 GROUP BY ALL
             UNION ALL
-            SELECT 'indeg_5y', level, field, year, indeg_5y, count(*)
+            SELECT 'indeg_5y', level, oa_type, field, year, indeg_5y, count(*)
             FROM f WHERE year <= 2018 GROUP BY ALL
         ) TO '{out}' (FORMAT parquet)
         """
