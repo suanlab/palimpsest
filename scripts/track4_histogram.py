@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Track 4: persist (window, sample, field, year, citations) histograms.
+
+Every cohort-level concentration statistic in Track 4 can be computed exactly
+from these histograms, so follow-up analyses never rescan paper_features.parquet.
+
+Samples are nested: all > doi (has DOI) > article (DOI, >=1 indexed reference)
+> article_strict (DOI, >=10 indexed references).
+
+Usage:
+    uv run python scripts/track4_histogram.py
+"""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+import duckdb
+
+from scigraph.utils.logging import setup_logging
+
+logger = logging.getLogger(__name__)
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "data" / "processed" / "track4"
+
+
+def main() -> None:
+    """Entry point."""
+    setup_logging("INFO")
+    con = duckdb.connect()
+    con.execute("SET memory_limit='36GB'; SET threads=48")
+    feats = OUT_DIR / "paper_features.parquet"
+    out = OUT_DIR / "citation_histogram.parquet"
+    con.execute(
+        f"""
+        COPY (
+            WITH f AS (
+                SELECT coalesce(field, '?') AS field, year,
+                       CASE WHEN has_doi AND outdeg >= 10 THEN 3
+                            WHEN has_doi AND outdeg >= 1 THEN 2
+                            WHEN has_doi THEN 1 ELSE 0 END AS level,
+                       indeg_5y, indeg_10y
+                FROM '{feats}'
+            )
+            SELECT 'indeg_10y' AS window, level, field, year, indeg_10y AS c,
+                   count(*) AS k
+            FROM f WHERE year <= 2013 GROUP BY ALL
+            UNION ALL
+            SELECT 'indeg_5y', level, field, year, indeg_5y, count(*)
+            FROM f WHERE year <= 2018 GROUP BY ALL
+        ) TO '{out}' (FORMAT parquet)
+        """
+    )
+    n = con.execute(f"SELECT count(*), sum(k) FROM '{out}'").fetchone()
+    logger.info("Wrote %s histogram rows covering %s paper-windows to %s", *n, out)
+
+
+if __name__ == "__main__":
+    main()
