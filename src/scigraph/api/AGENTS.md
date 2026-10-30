@@ -1,7 +1,7 @@
 <!-- Parent: ../AGENTS.md -->
 <!-- Generated: 2026-04-04 | Updated: 2026-04-04 -->
 
-# AGENTS.md — src/palimpsest/api/
+# AGENTS.md — src/scigraph/api/
 
 **Scope**: FastAPI REST server for bibliographic graph exploration.
 
@@ -44,10 +44,10 @@ HTTP Request → FastAPI → Middleware → Router → Neo4j Driver → Neo4j
 ## Configuration
 
 API behavior controlled via `settings`:
-- `RESEARCH_API_KEY` — API key for auth (optional)
-- `RESEARCH_RATE_LIMIT` — Rate limit string (default: "60/minute")
-- `RESEARCH_CORS_ORIGINS` — Allowed origins
-- `RESEARCH_NEO4J_URI` — Neo4j connection
+- `SCIGRAPH_API_KEY` — API key for auth (optional)
+- `SCIGRAPH_RATE_LIMIT` — Rate limit string (default: "60/minute")
+- `SCIGRAPH_CORS_ORIGINS` — Allowed origins
+- `SCIGRAPH_NEO4J_URI` — Neo4j connection
 
 ## Running the Server
 

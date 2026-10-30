@@ -8,7 +8,7 @@ from neo4j import Driver
 from neo4j.exceptions import Neo4jError
 from pydantic import BaseModel
 
-from palimpsest.api.dependencies import get_neo4j_driver, limiter, run_query
+from scigraph.api.dependencies import get_neo4j_driver, limiter, run_query
 
 logger = logging.getLogger(__name__)
 

@@ -48,7 +48,7 @@ npm run build                # Production build → dist/
 ## Dependencies
 
 ### Internal
-- `src/research/api/` — Backend REST API consumed by this frontend
+- `src/scigraph/api/` — Backend REST API consumed by this frontend
 
 ### External
 - React 19, React Router 7

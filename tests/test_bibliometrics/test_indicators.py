@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from palimpsest.bibliometrics.indicators import (
+from scigraph.bibliometrics.indicators import (
     disruption_index,
     g_index,
     h_index,

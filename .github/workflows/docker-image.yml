@@ -14,7 +14,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}/palimpsest-api
+  IMAGE_NAME: ${{ github.repository }}/scigraph-api
 
 jobs:
   build-and-push:

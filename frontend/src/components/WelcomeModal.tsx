@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
-const STORAGE_KEY = "palimpsest_welcome_dismissed_v3";
+const STORAGE_KEY = "scigraph_welcome_dismissed_v3";
 
 interface Feature {
   title: string;
@@ -88,7 +88,7 @@ export function WelcomeModal() {
               stroke="currentColor"
               strokeWidth={2}
             >
-              <title>Palimpsest</title>
+              <title>SciGraph</title>
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -97,7 +97,7 @@ export function WelcomeModal() {
             </svg>
           </div>
           <h2 className="font-[Outfit] text-2xl font-bold text-white">
-            Welcome to Palimpsest
+            Welcome to SciGraph
           </h2>
           <p className="font-[Outfit] text-sm text-gray-400 mt-2">
             Interactive graph explorer for science-of-science research —

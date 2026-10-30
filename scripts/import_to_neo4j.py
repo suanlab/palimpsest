@@ -21,8 +21,8 @@ import pyarrow.parquet as pq
 from neo4j import Driver, GraphDatabase
 from neo4j.exceptions import Neo4jError
 
-from palimpsest.utils.config import settings
-from palimpsest.utils.logging import setup_logging
+from scigraph.utils.config import settings
+from scigraph.utils.logging import setup_logging
 
 LOGGER = logging.getLogger(__name__)
 

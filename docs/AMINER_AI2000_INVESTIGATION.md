@@ -334,7 +334,7 @@ CS (Root): 621de144e167d046c8d634b8
 
 ## Next Steps for Implementation
 
-1. **Create data collection module** (`src/research/data/aminer.py`):
+1. **Create data collection module** (`src/scigraph/data/aminer.py`):
    - Fetch domains and build domain ID mapping
    - Fetch ranking records with pagination
    - Parse and validate responses

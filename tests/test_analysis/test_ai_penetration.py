@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from palimpsest.analysis.ai_penetration import AIPenetrationAnalyzer
+from scigraph.analysis.ai_penetration import AIPenetrationAnalyzer
 
 
 class DummyOpenAlexClient:

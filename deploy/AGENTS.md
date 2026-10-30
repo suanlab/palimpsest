@@ -10,7 +10,7 @@ Deployment configuration for production services.
 
 | File | Description |
 |------|-------------|
-| `palimpsest-api.service` | systemd unit for the SciGraph API server (port 8300, runs via `uv run python scripts/run_api.py`) |
+| `scigraph-api.service` | systemd unit for the SciGraph API server (port 8300, runs via `uv run python scripts/run_api.py`) |
 
 ## For AI Agents
 
@@ -18,14 +18,14 @@ Deployment configuration for production services.
 - Service runs as user `suanlab` with docker.service dependency
 - API binds to `0.0.0.0:8300` in production
 - Restarts on failure with 5-second delay
-- Logs go to systemd journal (`journalctl -u palimpsest-api`)
+- Logs go to systemd journal (`journalctl -u scigraph-api`)
 
 ### Deployment Commands
 ```bash
-sudo systemctl enable palimpsest-api    # Enable on boot
-sudo systemctl start palimpsest-api     # Start service
-sudo systemctl status palimpsest-api    # Check status
-sudo journalctl -u palimpsest-api -f    # Tail logs
+sudo systemctl enable scigraph-api    # Enable on boot
+sudo systemctl start scigraph-api     # Start service
+sudo systemctl status scigraph-api    # Check status
+sudo journalctl -u scigraph-api -f    # Tail logs
 ```
 
 ## Dependencies

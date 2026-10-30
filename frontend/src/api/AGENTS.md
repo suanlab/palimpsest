@@ -40,7 +40,7 @@ export async function searchPapers(query: string, limit = 20): Promise<SearchRes
 
 ### Internal
 - `../types/graph.ts` — Response type definitions
-- `src/research/api/` (backend) — Implements the endpoints consumed here
+- `src/scigraph/api/` (backend) — Implements the endpoints consumed here
 
 ### External
 - Native `fetch` — No axios/ky dependency

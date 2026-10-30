@@ -7,7 +7,7 @@ from typing import Any
 
 import pandas as pd
 
-from palimpsest.networks.citation import CitationNetwork
+from scigraph.networks.citation import CitationNetwork
 
 
 @dataclass(frozen=True)

@@ -14,9 +14,9 @@ import pandas as pd
 import pyalex
 from pyalex import Works
 
-from palimpsest.data.retraction_watch import RetractionWatchLoader
-from palimpsest.utils.config import settings
-from palimpsest.utils.logging import setup_logging
+from scigraph.data.retraction_watch import RetractionWatchLoader
+from scigraph.utils.config import settings
+from scigraph.utils.logging import setup_logging
 
 pyalex.config.email = settings.openalex_email or ""
 pyalex.config.api_key = settings.openalex_api_key or ""

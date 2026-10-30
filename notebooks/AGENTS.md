@@ -4,7 +4,7 @@
 # notebooks
 
 ## Purpose
-Exploratory Jupyter notebooks for data analysis and visualization. Notebooks are for exploration only — production logic lives in `src/research/`.
+Exploratory Jupyter notebooks for data analysis and visualization. Notebooks are for exploration only — production logic lives in `src/scigraph/`.
 
 ## Key Files
 
@@ -17,7 +17,7 @@ Exploratory Jupyter notebooks for data analysis and visualization. Notebooks are
 
 ### Working In This Directory
 - Number-prefix naming: `01_`, `02_`, etc.
-- Import reusable code from `research.*` modules, don't duplicate logic
+- Import reusable code from `scigraph.*` modules, don't duplicate logic
 - Clear cell outputs before committing
 - Notebooks are exploration artifacts, not deliverables
 
@@ -29,7 +29,7 @@ uv run jupyter lab
 ## Dependencies
 
 ### Internal
-- `src/research/` — Import all analysis functions from the main package
+- `src/scigraph/` — Import all analysis functions from the main package
 
 ### External
 - `jupyter`, `matplotlib`, `seaborn`, `pandas`

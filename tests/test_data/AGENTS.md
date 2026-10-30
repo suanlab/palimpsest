@@ -4,7 +4,7 @@
 # test_data
 
 ## Purpose
-Tests for `palimpsest.data` — OpenAlex, Semantic Scholar, and Retraction Watch clients. All external API calls are mocked.
+Tests for `scigraph.data` — OpenAlex, Semantic Scholar, and Retraction Watch clients. All external API calls are mocked.
 
 ## Key Files
 
@@ -31,7 +31,7 @@ uv run pytest tests/test_data/test_openalex.py::test_rate_limit -v
 ### Common Patterns
 ```python
 def test_get_work_uses_cache(mocker, sample_work: dict) -> None:
-    mock_cache = mocker.patch("palimpsest.data.openalex.ResponseCache")
+    mock_cache = mocker.patch("scigraph.data.openalex.ResponseCache")
     mock_cache.return_value.get.return_value = sample_work
     client = OpenAlexClient()
     result = client.get_work("W123")
@@ -41,8 +41,8 @@ def test_get_work_uses_cache(mocker, sample_work: dict) -> None:
 ## Dependencies
 
 ### Internal
-- `palimpsest.data.openalex`, `palimpsest.data.semantic_scholar`, `palimpsest.data.retraction_watch`
-- `palimpsest.utils.exceptions` — assert raised exception types
+- `scigraph.data.openalex`, `scigraph.data.semantic_scholar`, `scigraph.data.retraction_watch`
+- `scigraph.utils.exceptions` — assert raised exception types
 
 ### External
 - `pytest`, `pytest-mock` (or `unittest.mock`), `httpx` (MockTransport)

@@ -8,7 +8,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from palimpsest.api.dependencies import limiter
+from scigraph.api.dependencies import limiter
 
 logger = logging.getLogger(__name__)
 

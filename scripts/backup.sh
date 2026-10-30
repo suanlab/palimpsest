@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Palimpsest backup helper.
+# SciGraph backup helper.
 #
 # WHAT THIS BACKS UP
 #   1. Processed research artifacts (data/processed/**) — the F1/F2 results,
@@ -20,14 +20,14 @@
 #   is only worth it to avoid a ~multi-hour re-import. Pass --full to opt in.
 #
 # TARGET
-#   Defaults to ./backups (local, 667 GB free). Override with PALIMPSEST_BACKUP_DIR.
+#   Defaults to ./backups (local, 667 GB free). Override with SCIGRAPH_BACKUP_DIR.
 #   To use the NAS (/mnt/nas/research_backup, 6.6 TB free) it must first be made
 #   writable by this user — it is currently owned by uid 1026:
 #     sudo chown -R "$(id -u):$(id -g)" /mnt/nas/research_backup
-#   then run:  PALIMPSEST_BACKUP_DIR=/mnt/nas/research_backup scripts/backup.sh
+#   then run:  SCIGRAPH_BACKUP_DIR=/mnt/nas/research_backup scripts/backup.sh
 #
 # CRON (daily 04:00, keep 14 days — install yourself, see prune note below):
-#   0 4 * * * cd /home/suan/Projects/research && PALIMPSEST_BACKUP_DIR=/mnt/nas/research_backup scripts/backup.sh >> /tmp/palimpsest_backup.log 2>&1
+#   0 4 * * * cd /home/suan/Projects/scigraph && SCIGRAPH_BACKUP_DIR=/mnt/nas/research_backup scripts/backup.sh >> /tmp/scigraph_backup.log 2>&1
 #
 # Usage:
 #   scripts/backup.sh              # artifacts + config tarball
@@ -38,9 +38,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO_ROOT="$(pwd)"
 
-BACKUP_DIR="${PALIMPSEST_BACKUP_DIR:-${REPO_ROOT}/backups}"
+BACKUP_DIR="${SCIGRAPH_BACKUP_DIR:-${REPO_ROOT}/backups}"
 STAMP="$(date +%Y%m%d_%H%M%S)"
-RETAIN_DAYS="${PALIMPSEST_BACKUP_RETAIN_DAYS:-14}"
+RETAIN_DAYS="${SCIGRAPH_BACKUP_RETAIN_DAYS:-14}"
 FULL=0
 [[ "${1:-}" == "--full" ]] && FULL=1
 
@@ -49,7 +49,7 @@ mkdir -p "${BACKUP_DIR}"
 echo "[backup] target: ${BACKUP_DIR}"
 
 # ---- 1. Artifacts + config tarball (always) --------------------------------
-ARTIFACT_TAR="${BACKUP_DIR}/palimpsest_artifacts_${STAMP}.tar.gz"
+ARTIFACT_TAR="${BACKUP_DIR}/scigraph_artifacts_${STAMP}.tar.gz"
 echo "[backup] archiving processed artifacts + submissions + config ..."
 # Exclude the multi-hundred-GB reproducible bulk-import staging dirs.
 tar \
@@ -85,7 +85,7 @@ fi
 
 # ---- 3. Prune old artifact tarballs ----------------------------------------
 echo "[backup] pruning artifact tarballs older than ${RETAIN_DAYS} days ..."
-find "${BACKUP_DIR}" -maxdepth 1 -name 'palimpsest_artifacts_*.tar.gz' \
+find "${BACKUP_DIR}" -maxdepth 1 -name 'scigraph_artifacts_*.tar.gz' \
     -mtime "+${RETAIN_DAYS}" -print -delete 2>/dev/null || true
 
 echo "[backup] done."

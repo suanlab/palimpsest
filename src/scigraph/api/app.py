@@ -12,17 +12,17 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from slowapi.errors import RateLimitExceeded
 
-from palimpsest.api.dependencies import (
+from scigraph.api.dependencies import (
     check_neo4j_connectivity,
     create_neo4j_driver,
     get_neo4j_driver,
     limiter,
 )
-from palimpsest.api.routes.export import router as export_router
-from palimpsest.api.routes.graph import router as graph_router
-from palimpsest.api.routes.publisher import router as publisher_router
-from palimpsest.api.routes.search import router as search_router
-from palimpsest.utils.config import settings
+from scigraph.api.routes.export import router as export_router
+from scigraph.api.routes.graph import router as graph_router
+from scigraph.api.routes.publisher import router as publisher_router
+from scigraph.api.routes.search import router as search_router
+from scigraph.utils.config import settings
 
 FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
 STATIC_PREFIXES = ("/assets/", "/favicon")
@@ -57,7 +57,7 @@ def create_app() -> FastAPI:
     """
 
     app = FastAPI(
-        title="Palimpsest API",
+        title="SciGraph API",
         description=(
             "REST API for bibliographic graph exploration and the "
             "Citation Palimpsests science-of-science studies."

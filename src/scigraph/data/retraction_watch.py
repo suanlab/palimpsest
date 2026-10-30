@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING
 import httpx
 import pandas as pd
 
-from palimpsest.utils.config import settings
-from palimpsest.utils.exceptions import APIError
+from scigraph.utils.config import settings
+from scigraph.utils.exceptions import APIError
 
 if TYPE_CHECKING:
-    from palimpsest.data.openalex import OpenAlexClient
+    from scigraph.data.openalex import OpenAlexClient
 
 logger = logging.getLogger(__name__)
 

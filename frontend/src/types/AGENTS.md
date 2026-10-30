@@ -16,7 +16,7 @@ Shared TypeScript interfaces for graph data, search results, and Cytoscape integ
 
 ### Working In This Directory
 - Any shape crossing component boundaries belongs here
-- Mirror backend response shapes (`src/research/api/routes/graph.py` — `CitationNode`, `AuthorNode`, `SearchResultItem`)
+- Mirror backend response shapes (`src/scigraph/api/routes/graph.py` — `CitationNode`, `AuthorNode`, `SearchResultItem`)
 - Use `type` for unions/aliases, `interface` for object shapes
 - Keep optional fields explicit with `?:` — don't rely on implicit undefined
 
@@ -40,7 +40,7 @@ export interface GraphEdge {
 ## Dependencies
 
 ### Internal
-- Backend response contracts in `src/research/api/routes/`
+- Backend response contracts in `src/scigraph/api/routes/`
 
 ### External
 - `cytoscape` — `ElementDefinition` type used as base for `CytoscapeElement`

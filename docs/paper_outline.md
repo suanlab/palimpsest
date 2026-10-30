@@ -617,7 +617,7 @@ analysis:
   Track 3: networkx (BFS, graph metrics) → contamination scoring
   
 reproducibility:
-  - All code in src/research/
+  - All code in src/scigraph/
   - Configuration via pydantic-settings
   - Cached API responses in data/raw/
 ```

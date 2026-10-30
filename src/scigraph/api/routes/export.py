@@ -9,7 +9,7 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from palimpsest.api.dependencies import limiter
+from scigraph.api.dependencies import limiter
 
 router = APIRouter(prefix="/export", tags=["export"])
 

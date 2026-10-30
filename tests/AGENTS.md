@@ -4,7 +4,7 @@
 # tests
 
 ## Purpose
-pytest test suite mirroring the `src/palimpsest/` package structure.
+pytest test suite mirroring the `src/scigraph/` package structure.
 
 ## Key Files
 
@@ -17,15 +17,15 @@ pytest test suite mirroring the `src/palimpsest/` package structure.
 
 | Directory | Purpose |
 |-----------|---------|
-| `test_analysis/` | Tests for `palimpsest.analysis` (AI penetration, retraction propagation) |
-| `test_bibliometrics/` | Tests for `palimpsest.bibliometrics` (h-index, temporal metrics) |
-| `test_data/` | Tests for `palimpsest.data` (API client mocks) |
-| `test_networks/` | Tests for `palimpsest.networks` (citation/collaboration graph builders) |
+| `test_analysis/` | Tests for `scigraph.analysis` (AI penetration, retraction propagation) |
+| `test_bibliometrics/` | Tests for `scigraph.bibliometrics` (h-index, temporal metrics) |
+| `test_data/` | Tests for `scigraph.data` (API client mocks) |
+| `test_networks/` | Tests for `scigraph.networks` (citation/collaboration graph builders) |
 
 ## For AI Agents
 
 ### Working In This Directory
-- Mirror source structure: `src/palimpsest/X/y.py` → `tests/test_X/test_y.py`
+- Mirror source structure: `src/scigraph/X/y.py` → `tests/test_X/test_y.py`
 - Prefix files with `test_`, functions with `test_`
 - Use fixtures from `conftest.py` for shared test data
 - Mock all external API calls — never hit real APIs
@@ -50,7 +50,7 @@ def test_indicator(metric: str, sample_works: list[dict]) -> None:
 ## Dependencies
 
 ### Internal
-- `src/palimpsest/` — All modules under test
+- `src/scigraph/` — All modules under test
 
 ### External
 - `pytest`, `pytest-asyncio`

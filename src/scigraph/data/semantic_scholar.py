@@ -6,8 +6,8 @@ from typing import Any
 
 import httpx
 
-from palimpsest.utils.config import settings
-from palimpsest.utils.exceptions import APIError, DataValidationError, RateLimitError
+from scigraph.utils.config import settings
+from scigraph.utils.exceptions import APIError, DataValidationError, RateLimitError
 
 logger = logging.getLogger(__name__)
 

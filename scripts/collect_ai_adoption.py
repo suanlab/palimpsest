@@ -12,7 +12,7 @@ from typing import cast
 
 import pandas as pd
 
-from palimpsest.utils.config import settings
+from scigraph.utils.config import settings
 
 pyalex = importlib.import_module("pyalex")
 Works = pyalex.Works

@@ -8,8 +8,8 @@ from typing import cast
 
 import uvicorn
 
-from palimpsest.utils.config import settings
-from palimpsest.utils.logging import setup_logging
+from scigraph.utils.config import settings
+from scigraph.utils.logging import setup_logging
 
 
 def parse_args() -> argparse.Namespace:
@@ -55,7 +55,7 @@ def main() -> None:
     log_level = cast(str, args.log_level)
     setup_logging(settings.log_level)
     uvicorn.run(
-        "palimpsest.api.app:app",
+        "scigraph.api.app:app",
         host=host,
         port=port,
         reload=reload_enabled,

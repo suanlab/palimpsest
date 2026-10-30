@@ -201,7 +201,7 @@ export function Dashboard() {
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="font-[Outfit] text-3xl font-bold text-white tracking-tight">
-            Palimpsest
+            SciGraph
           </h1>
           <p className="font-[Outfit] text-sm text-gray-500 mt-1">
             Science-of-science research platform · the engine behind the{" "}

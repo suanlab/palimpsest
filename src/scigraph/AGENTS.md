@@ -1,7 +1,7 @@
 <!-- Parent: ../AGENTS.md -->
 <!-- Generated: 2026-04-04 | Updated: 2026-04-04 -->
 
-# AGENTS.md — src/palimpsest/
+# AGENTS.md — src/scigraph/
 
 **Scope**: Main research package — orchestrates data acquisition, network analysis, bibliometrics, and NLP.
 
@@ -43,8 +43,8 @@ data/ ──► networks/ ──► bibliometrics/
 ## Key Conventions (This Package)
 
 ### Imports
-- Use `from palimpsest.X` (absolute), never relative imports
-- Import order: stdlib → third-party → `from palimpsest.X`
+- Use `from scigraph.X` (absolute), never relative imports
+- Import order: stdlib → third-party → `from scigraph.X`
 
 ### Type Hints
 - All public functions must have typed signatures
@@ -53,7 +53,7 @@ data/ ──► networks/ ──► bibliometrics/
 
 ### Error Handling
 - Never use bare `except:`
-- Raise `APIError`, `DataValidationError`, or `RateLimitError` from `palimpsest.utils.exceptions`
+- Raise `APIError`, `DataValidationError`, or `RateLimitError` from `scigraph.utils.exceptions`
 - Always log errors with structured context before re-raising
 
 ### Graph Patterns

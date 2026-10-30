@@ -28,12 +28,12 @@ jobs:
             git fetch --all
             git reset --hard origin/${{ github.event.workflow_run.head_branch || 'main' }}
             # Pull latest Docker image and restart service
-            docker pull ghcr.io/${{ github.repository }}/palimpsest-api:latest || true
+            docker pull ghcr.io/${{ github.repository }}/scigraph-api:latest || true
             # If using docker-compose
-            docker compose pull palimpsest-api 2>/dev/null || true
-            docker compose up -d palimpsest-api 2>/dev/null || true
+            docker compose pull scigraph-api 2>/dev/null || true
+            docker compose up -d scigraph-api 2>/dev/null || true
             # If using systemd directly
-            sudo systemctl restart palimpsest-api 2>/dev/null || true
+            sudo systemctl restart scigraph-api 2>/dev/null || true
             # Verify
             sleep 5
             curl -sf http://127.0.0.1:8300/api/health || exit 1

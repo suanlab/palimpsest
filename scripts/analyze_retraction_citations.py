@@ -21,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 from neo4j import Driver, GraphDatabase
 
-from palimpsest.utils.config import settings
+from scigraph.utils.config import settings
 
 logging.basicConfig(
     level=logging.INFO,

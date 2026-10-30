@@ -184,7 +184,7 @@ response = client.get(
 ## Files to Create
 
 ```
-src/research/data/
+src/scigraph/data/
 ├── aminer.py              # Main AMiner client
 ├── models/
 │   └── aminer.py          # Pydantic models
@@ -207,7 +207,7 @@ data/raw/aminer/
 ## Example: Complete Data Collection Script
 
 ```python
-# src/research/data/aminer.py
+# src/scigraph/data/aminer.py
 import httpx
 import json
 from pathlib import Path
@@ -301,4 +301,4 @@ if __name__ == "__main__":
 - Sample data collected and validated
 - Ready for implementation
 
-**Next**: Create `src/research/data/aminer.py` with full client implementation
+**Next**: Create `src/scigraph/data/aminer.py` with full client implementation

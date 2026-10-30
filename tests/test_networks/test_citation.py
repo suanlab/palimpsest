@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from palimpsest.networks.citation import CitationNetwork, WorkRecord
+from scigraph.networks.citation import CitationNetwork, WorkRecord
 
 
 def test_build_from_works(sample_works: list[dict[str, object]]) -> None:

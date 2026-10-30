@@ -1,7 +1,7 @@
 <!-- Parent: ../AGENTS.md -->
 <!-- Generated: 2026-04-04 | Updated: 2026-04-04 -->
 
-# AGENTS.md — src/palimpsest/networks/
+# AGENTS.md — src/scigraph/networks/
 
 **Scope**: Graph construction and analysis for citation and collaboration networks.
 
@@ -68,8 +68,8 @@ Citation and collaboration builders expect records with:
 ## Integration with Analysis
 
 ```python
-from palimpsest.data.openalex import OpenAlexClient
-from palimpsest.networks.citation import CitationNetwork
+from scigraph.data.openalex import OpenAlexClient
+from scigraph.networks.citation import CitationNetwork
 
 client = OpenAlexClient()
 works = client.get_works(filters={"publication_year": 2023})

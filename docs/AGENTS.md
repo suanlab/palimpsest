@@ -38,7 +38,7 @@ Research documentation, paper drafts, data source guides, and investigation note
 ## Dependencies
 
 ### Internal
-- `src/research/api/` — API implements the graph data model described here
+- `src/scigraph/api/` — API implements the graph data model described here
 - `scripts/` — Data collection scripts follow guides documented here
 
 <!-- MANUAL: -->

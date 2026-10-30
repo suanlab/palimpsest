@@ -56,4 +56,4 @@ See each paper's `checklist.md` for journal-specific requirements. Key items:
 - **Retraction Watch**: 68,870 retraction records
 - **Processed Data**: `data/processed/` (JSON, Parquet)
 - **Figures**: `data/processed/figures/pub/` and `data/processed/figures/neo4j/`
-- **Platform**: Palimpsest at http://192.168.1.100:8300
+- **Platform**: SciGraph at http://192.168.1.100:8300

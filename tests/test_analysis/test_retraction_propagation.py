@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from palimpsest.analysis.retraction_propagation import (
+from scigraph.analysis.retraction_propagation import (
     RetractionPropagationAnalyzer,
     compute_time_weighted_score,
 )
-from palimpsest.networks.citation import CitationNetwork
+from scigraph.networks.citation import CitationNetwork
 
 
 @pytest.fixture

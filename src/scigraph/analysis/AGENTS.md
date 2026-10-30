@@ -20,7 +20,7 @@ Research-domain analysis modules implementing the project's core scientific inve
 - Each file implements one research track (Track 1: AI adoption, Track 3: retraction contamination)
 - `ai_penetration.py` uses hardcoded OpenAlex concept/topic IDs for AI classification
 - `retraction_propagation.py` uses BFS over citation graphs with time-decay weighting
-- Both modules depend on `palimpsest.networks.citation` for graph traversal
+- Both modules depend on `scigraph.networks.citation` for graph traversal
 
 ### Testing Requirements
 - Tests in `tests/test_analysis/`
@@ -35,8 +35,8 @@ Research-domain analysis modules implementing the project's core scientific inve
 ## Dependencies
 
 ### Internal
-- `palimpsest.networks.citation` — Citation graph for traversal
-- `palimpsest.data.openalex` — OpenAlex API client for work metadata
+- `scigraph.networks.citation` — Citation graph for traversal
+- `scigraph.data.openalex` — OpenAlex API client for work metadata
 
 ### External
 - `networkx` — Graph traversal algorithms

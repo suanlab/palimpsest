@@ -16,8 +16,8 @@ from typing import cast
 import httpx
 import pandas as pd
 
-from palimpsest.utils.config import settings
-from palimpsest.utils.logging import setup_logging
+from scigraph.utils.config import settings
+from scigraph.utils.logging import setup_logging
 
 LOGGER = logging.getLogger(__name__)
 
@@ -489,9 +489,9 @@ def main(max_dois: int | None = None) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     if not settings.openalex_email:
-        LOGGER.warning("RESEARCH_OPENALEX_EMAIL is not configured")
+        LOGGER.warning("SCIGRAPH_OPENALEX_EMAIL is not configured")
     if not settings.openalex_api_key:
-        LOGGER.warning("RESEARCH_OPENALEX_API_KEY is not configured")
+        LOGGER.warning("SCIGRAPH_OPENALEX_API_KEY is not configured")
 
     LOGGER.info("Loading Retraction Watch CSV", extra={"path": str(RW_CSV_PATH)})
     rw_df = load_retraction_watch()

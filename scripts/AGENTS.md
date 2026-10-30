@@ -36,7 +36,7 @@ from __future__ import annotations
 import argparse
 import logging
 
-from palimpsest.utils.logging import setup_logging
+from scigraph.utils.logging import setup_logging
 
 logger = logging.getLogger(__name__)
 

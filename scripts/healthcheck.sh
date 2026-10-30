@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
-# Palimpsest uptime / health probe.
+# SciGraph uptime / health probe.
 #
 # Checks the live API health endpoint and the public HTTPS site. On failure
 # (or on recovery after a prior failure) it optionally posts to a webhook.
 # Channel-agnostic: works with Discord, Slack, or any JSON webhook that accepts
-# a {"content": "..."} or {"text": "..."} body — set PALIMPSEST_WEBHOOK_URL.
+# a {"content": "..."} or {"text": "..."} body — set SCIGRAPH_WEBHOOK_URL.
 #
 # Exit code 0 = all healthy, 1 = something down (usable by cron/monitors too).
 #
 # ENV
-#   PALIMPSEST_HEALTH_URL   default http://localhost:8300/api/health
-#   PALIMPSEST_SITE_URL     default https://scigraph.suanlab.com/
-#   PALIMPSEST_WEBHOOK_URL  optional; if set, alerts are POSTed here
-#   PALIMPSEST_WEBHOOK_KIND optional; "discord"|"slack" (default: auto {"content"})
+#   SCIGRAPH_HEALTH_URL   default http://localhost:8300/api/health
+#   SCIGRAPH_SITE_URL     default https://scigraph.suanlab.com/
+#   SCIGRAPH_WEBHOOK_URL  optional; if set, alerts are POSTed here
+#   SCIGRAPH_WEBHOOK_KIND optional; "discord"|"slack" (default: auto {"content"})
 #
 # CRON (every 5 min — install yourself):
-#   */5 * * * * cd /home/suan/Projects/research && PALIMPSEST_WEBHOOK_URL=https://... scripts/healthcheck.sh >> /tmp/palimpsest_health.log 2>&1
+#   */5 * * * * cd /home/suan/Projects/scigraph && SCIGRAPH_WEBHOOK_URL=https://... scripts/healthcheck.sh >> /tmp/scigraph_health.log 2>&1
 #
-# A state file (/tmp/palimpsest_health.state) suppresses repeat alerts: you get
+# A state file (/tmp/scigraph_health.state) suppresses repeat alerts: you get
 # one message when it goes DOWN and one when it recovers, not one every 5 min.
 
 set -uo pipefail
 
-HEALTH_URL="${PALIMPSEST_HEALTH_URL:-http://localhost:8300/api/health}"
-SITE_URL="${PALIMPSEST_SITE_URL:-https://scigraph.suanlab.com/}"
-WEBHOOK_URL="${PALIMPSEST_WEBHOOK_URL:-}"
-WEBHOOK_KIND="${PALIMPSEST_WEBHOOK_KIND:-}"
-STATE_FILE="${PALIMPSEST_HEALTH_STATE:-/tmp/palimpsest_health.state}"
+HEALTH_URL="${SCIGRAPH_HEALTH_URL:-http://localhost:8300/api/health}"
+SITE_URL="${SCIGRAPH_SITE_URL:-https://scigraph.suanlab.com/}"
+WEBHOOK_URL="${SCIGRAPH_WEBHOOK_URL:-}"
+WEBHOOK_KIND="${SCIGRAPH_WEBHOOK_KIND:-}"
+STATE_FILE="${SCIGRAPH_HEALTH_STATE:-/tmp/scigraph_health.state}"
 TS="$(date '+%Y-%m-%d %H:%M:%S %Z')"
 
 notify() {
@@ -68,7 +68,7 @@ if [[ ${#problems[@]} -gt 0 ]]; then
   echo "DOWN" > "${STATE_FILE}"
   detail="$(printf '%s; ' "${problems[@]}")"
   if [[ "${prev_state}" != "DOWN" ]]; then
-    notify "🔴 Palimpsest DOWN (${TS}): ${detail}"
+    notify "🔴 SciGraph DOWN (${TS}): ${detail}"
   else
     echo "[healthcheck] still down (${TS}): ${detail}"
   fi
@@ -77,7 +77,7 @@ fi
 
 echo "UP" > "${STATE_FILE}"
 if [[ "${prev_state}" == "DOWN" ]]; then
-  notify "🟢 Palimpsest RECOVERED (${TS}) — API + Neo4j + site all healthy"
+  notify "🟢 SciGraph RECOVERED (${TS}) — API + Neo4j + site all healthy"
 fi
 echo "[healthcheck] all healthy (${TS})"
 exit 0

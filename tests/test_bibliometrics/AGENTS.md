@@ -4,7 +4,7 @@
 # test_bibliometrics
 
 ## Purpose
-Tests for `palimpsest.bibliometrics` — citation indicators (`h_index`, `i10_index`) and temporal trajectories.
+Tests for `scigraph.bibliometrics` — citation indicators (`h_index`, `i10_index`) and temporal trajectories.
 
 ## Key Files
 
@@ -40,7 +40,7 @@ def test_h_index(counts: list[int], expected: int) -> None:
 ## Dependencies
 
 ### Internal
-- `palimpsest.bibliometrics.indicators`, `palimpsest.bibliometrics.temporal`
+- `scigraph.bibliometrics.indicators`, `scigraph.bibliometrics.temporal`
 
 ### External
 - `pytest`, `pandas` (for temporal tests)

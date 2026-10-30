@@ -1,4 +1,4 @@
-# Palimpsest — Science of Science Research Platform
+# SciGraph — Science of Science Research Platform
 
 [![CI](https://github.com/suanlab/palimpsest/actions/workflows/ci.yml/badge.svg)](https://github.com/suanlab/palimpsest/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/suanlab/palimpsest/actions/workflows/pages.yml/badge.svg)](https://github.com/suanlab/palimpsest/actions/workflows/pages.yml)
@@ -54,13 +54,13 @@ Copy `.env.example` to `.env` and configure:
 
 ```bash
 # Required for API access
-RESEARCH_OPENALEX_EMAIL=your@email.com
-RESEARCH_OPENALEX_API_KEY=your_key_here
+SCIGRAPH_OPENALEX_EMAIL=your@email.com
+SCIGRAPH_OPENALEX_API_KEY=your_key_here
 
 # Required for Neo4j graph database
-RESEARCH_NEO4J_URI=bolt://localhost:7687
-RESEARCH_NEO4J_USER=neo4j
-RESEARCH_NEO4J_PASSWORD=your_password
+SCIGRAPH_NEO4J_URI=bolt://localhost:7687
+SCIGRAPH_NEO4J_USER=neo4j
+SCIGRAPH_NEO4J_PASSWORD=your_password
 ```
 
 **Get API Keys:**
@@ -79,7 +79,7 @@ uv run pytest tests/ -v
 uv run pytest tests/test_data/test_openalex.py -v
 
 # Run with coverage
-uv run pytest tests/ --cov=src/research
+uv run pytest tests/ --cov=src/scigraph
 ```
 
 ### Linting & Type Checking
@@ -131,7 +131,7 @@ See [docs/NEO4J.md](docs/NEO4J.md) for detailed setup and data import instructio
 
 ```
 research/
-├── src/research/           # Main Python package
+├── src/scigraph/           # Main Python package
 │   ├── data/              # API clients (OpenAlex, Semantic Scholar)
 │   ├── networks/          # Graph construction (citation, collaboration)
 │   ├── bibliometrics/     # Publication metrics (h-index, disruption)
@@ -176,7 +176,7 @@ uv sync  # Installs exact versions from lockfile
 ## Documentation
 
 - See `AGENTS.md` for detailed development guidelines
-- See `src/research/AGENTS.md` for package architecture
+- See `src/scigraph/AGENTS.md` for package architecture
 - See module-level `AGENTS.md` files for specific conventions
 
 ## Production Deployment
@@ -200,10 +200,10 @@ curl http://127.0.0.1:8300/api/health
 
 ### Production CORS configuration
 
-When the frontend is served from GitHub Pages while the API runs on a separate origin (e.g. `scigraph.suanlab.com`), the API must explicitly list the Pages origin in `RESEARCH_CORS_ORIGINS`. The default `"*"` does **not** work because the API uses `allow_credentials=True`. Example:
+When the frontend is served from GitHub Pages while the API runs on a separate origin (e.g. `scigraph.suanlab.com`), the API must explicitly list the Pages origin in `SCIGRAPH_CORS_ORIGINS`. The default `"*"` does **not** work because the API uses `allow_credentials=True`. Example:
 
 ```bash
-RESEARCH_CORS_ORIGINS=https://scigraph.suanlab.com,http://localhost:3000
+SCIGRAPH_CORS_ORIGINS=https://scigraph.suanlab.com,http://localhost:3000
 ```
 
 Multiple origins are comma-separated. Restart the API after changing.
@@ -212,7 +212,7 @@ Multiple origins are comma-separated. Restart the API after changing.
 
 Workflows in `.github/workflows/`:
 - `ci.yml` — run pytest + ruff + mypy on every push/PR, build frontend artifact
-- `docker-image.yml` — build and push `palimpsest-api` container image to GHCR (ghcr.io/<owner>/<repo>/palimpsest-api)
+- `docker-image.yml` — build and push `scigraph-api` container image to GHCR (ghcr.io/<owner>/<repo>/scigraph-api)
 - `pages.yml` — build Vite frontend and deploy to GitHub Pages
 - `deploy-api.yml` — on main-branch push, SSH to production server and restart API container
 

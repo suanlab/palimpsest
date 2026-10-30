@@ -117,12 +117,12 @@ import pandas as pd
 from pydantic import BaseModel
 
 # 3. Local
-from research.data.openalex import fetch_works
-from research.utils.config import settings
+from scigraph.data.openalex import fetch_works
+from scigraph.utils.config import settings
 ```
 
 - One import per line for `from` imports with 3+ names
-- Use absolute imports, never relative (`from research.x` not `from .x`)
+- Use absolute imports, never relative (`from scigraph.x` not `from .x`)
 - No wildcard imports (`from x import *`)
 
 ### Type Hints
@@ -228,7 +228,7 @@ logger.error("API request failed", extra={"url": url, "status": status_code})
 
 ### Testing Conventions
 
-- Mirror source structure: `src/research/data/openalex.py` → `tests/test_data/test_openalex.py`
+- Mirror source structure: `src/scigraph/data/openalex.py` → `tests/test_data/test_openalex.py`
 - Prefix test files with `test_`, test functions with `test_`
 - Use fixtures in `conftest.py` for shared test data (sample API responses, small graphs)
 - Mock external API calls — never hit real APIs in tests

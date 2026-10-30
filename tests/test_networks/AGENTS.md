@@ -4,7 +4,7 @@
 # test_networks
 
 ## Purpose
-Tests for `palimpsest.networks` — citation graph, collaboration graph, and network metrics.
+Tests for `scigraph.networks` — citation graph, collaboration graph, and network metrics.
 
 ## Key Files
 
@@ -42,7 +42,7 @@ def test_citation_network_direction() -> None:
 ## Dependencies
 
 ### Internal
-- `palimpsest.networks.citation`, `palimpsest.networks.collaboration`, `palimpsest.networks.metrics`
+- `scigraph.networks.citation`, `scigraph.networks.collaboration`, `scigraph.networks.metrics`
 
 ### External
 - `pytest`, `networkx`

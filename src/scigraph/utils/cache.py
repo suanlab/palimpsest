@@ -9,7 +9,7 @@ from functools import wraps
 from pathlib import Path
 from typing import Any, ParamSpec, TypeVar, cast
 
-from palimpsest.utils.config import settings
+from scigraph.utils.config import settings
 
 logger = logging.getLogger(__name__)
 

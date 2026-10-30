@@ -13,7 +13,7 @@
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-https://github.com/suanlab/palimpsest.git}"
-TARGET_DIR="${TARGET_DIR:-/opt/palimpsest}"
+TARGET_DIR="${TARGET_DIR:-/opt/scigraph}"
 SERVICE_USER="${SERVICE_USER:-suanlab}"
 
 echo "==> Installing system dependencies"
@@ -55,12 +55,12 @@ docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 
 echo "==> Installing systemd unit (optional)"
-if [ -f deploy/palimpsest-api.service ]; then
-  sudo cp deploy/palimpsest-api.service /etc/systemd/system/
+if [ -f deploy/scigraph-api.service ]; then
+  sudo cp deploy/scigraph-api.service /etc/systemd/system/
   sudo systemctl daemon-reload
-  sudo systemctl enable --now palimpsest-api 2>/dev/null || true
+  sudo systemctl enable --now scigraph-api 2>/dev/null || true
 fi
 
 echo "==> Done. Verify with:"
 echo "    curl http://127.0.0.1:8300/api/health"
-echo "    docker logs -f palimpsest-api"
+echo "    docker logs -f scigraph-api"

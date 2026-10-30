@@ -6,9 +6,9 @@ from itertools import chain
 from types import SimpleNamespace
 from typing import Any, NoReturn
 
-from palimpsest.utils.cache import ResponseCache
-from palimpsest.utils.config import settings
-from palimpsest.utils.exceptions import APIError, RateLimitError
+from scigraph.utils.cache import ResponseCache
+from scigraph.utils.config import settings
+from scigraph.utils.exceptions import APIError, RateLimitError
 
 logger = logging.getLogger(__name__)
 

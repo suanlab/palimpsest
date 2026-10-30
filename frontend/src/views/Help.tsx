@@ -78,7 +78,7 @@ export function Help() {
             Help & Guide
           </h1>
           <p className="font-[Outfit] text-sm text-gray-500 mt-1">
-            Learn how to use Palimpsest to explore bibliographic networks.
+            Learn how to use SciGraph to explore bibliographic networks.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export function Help() {
 
         <div className="mt-6 text-center">
           <p className="font-[Outfit] text-xs text-gray-600">
-            Palimpsest v0.3.0 &middot; Powered by OpenAlex &middot; 479M+
+            SciGraph v0.3.0 &middot; Powered by OpenAlex &middot; 479M+
             works
           </p>
         </div>

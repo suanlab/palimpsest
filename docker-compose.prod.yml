@@ -23,17 +23,17 @@ services:
       retries: 5
       start_period: 60s
 
-  palimpsest-api:
-    image: ghcr.io/suanlab/palimpsest/palimpsest-api:latest
-    container_name: palimpsest-api
+  scigraph-api:
+    image: ghcr.io/suanlab/palimpsest/scigraph-api:latest
+    container_name: scigraph-api
     restart: unless-stopped
     ports:
       - "8300:8300"
     environment:
-      - RESEARCH_NEO4J_URI=bolt://neo4j:7687
-      - RESEARCH_NEO4J_USER=neo4j
-      - RESEARCH_NEO4J_PASSWORD=${NEO4J_PASSWORD:-research2026}
-      - RESEARCH_CORS_ORIGINS=${CORS_ORIGINS:-https://suanlab.github.io}
+      - SCIGRAPH_NEO4J_URI=bolt://neo4j:7687
+      - SCIGRAPH_NEO4J_USER=neo4j
+      - SCIGRAPH_NEO4J_PASSWORD=${NEO4J_PASSWORD:-research2026}
+      - SCIGRAPH_CORS_ORIGINS=${CORS_ORIGINS:-https://suanlab.github.io}
     depends_on:
       neo4j:
         condition: service_healthy

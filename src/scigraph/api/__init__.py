@@ -1,5 +1,5 @@
 from __future__ import annotations
 
-from palimpsest.api.app import app, create_app
+from scigraph.api.app import app, create_app
 
 __all__ = ["app", "create_app"]

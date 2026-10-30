@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any
 
-from palimpsest.data.semantic_scholar import SemanticScholarClient
+from scigraph.data.semantic_scholar import SemanticScholarClient
 
 
 class CitationIntent(StrEnum):

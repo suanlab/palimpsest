@@ -23,7 +23,7 @@ import time
 
 from neo4j import GraphDatabase
 
-from palimpsest.utils.config import settings
+from scigraph.utils.config import settings
 
 INDEX_DEFS = [
     ("paper_openalex_id", "Paper", "openalex_id"),

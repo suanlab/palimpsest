@@ -1,4 +1,4 @@
-# Palimpsest FastAPI backend — containerised for GHCR deployment
+# SciGraph FastAPI backend — containerised for GHCR deployment
 FROM python:3.12-slim AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -26,10 +26,10 @@ RUN uv sync --frozen --no-dev --no-editable
 COPY scripts/run_api.py scripts/
 
 # Runtime config defaults
-ENV PALIMPSEST_API_HOST=0.0.0.0 \
-    PALIMPSEST_API_PORT=8300 \
-    PALIMPSEST_NEO4J_URI=bolt://neo4j:7687 \
-    PALIMPSEST_NEO4J_USER=neo4j
+ENV SCIGRAPH_API_HOST=0.0.0.0 \
+    SCIGRAPH_API_PORT=8300 \
+    SCIGRAPH_NEO4J_URI=bolt://neo4j:7687 \
+    SCIGRAPH_NEO4J_USER=neo4j
 
 EXPOSE 8300
 

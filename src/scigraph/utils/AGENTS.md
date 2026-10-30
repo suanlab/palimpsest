@@ -10,7 +10,7 @@ Cross-cutting utilities: configuration management, API response caching, custom 
 
 | File | Description |
 |------|-------------|
-| `config.py` | `Settings` class (pydantic-settings) — reads `RESEARCH_*` env vars for OpenAlex keys, Neo4j credentials, data/cache paths, rate limits, CORS origins |
+| `config.py` | `Settings` class (pydantic-settings) — reads `SCIGRAPH_*` env vars for OpenAlex keys, Neo4j credentials, data/cache paths, rate limits, CORS origins |
 | `cache.py` | `ResponseCache` class — persistent function result caching via diskcache backend, keyed as `{source}:{entity}:{id}` |
 | `exceptions.py` | Exception hierarchy — `ResearchError` (base), `APIError`, `RateLimitError`, `DataValidationError` |
 | `logging.py` | `setup_logging()` — structured logging configuration with JSON-compatible extras |
@@ -19,7 +19,7 @@ Cross-cutting utilities: configuration management, API response caching, custom 
 ## For AI Agents
 
 ### Working In This Directory
-- All settings use `RESEARCH_` env prefix (e.g., `RESEARCH_NEO4J_URI`)
+- All settings use `SCIGRAPH_` env prefix (e.g., `SCIGRAPH_NEO4J_URI`)
 - Cache keys follow `{source}:{entity}:{id}` convention
 - New exceptions should inherit from `ResearchError`
 - Always use `setup_logging()` in scripts, not manual `basicConfig`
@@ -31,9 +31,9 @@ Cross-cutting utilities: configuration management, API response caching, custom 
 
 ### Common Patterns
 ```python
-from palimpsest.utils.config import settings
-from palimpsest.utils.cache import ResponseCache
-from palimpsest.utils.exceptions import APIError, RateLimitError
+from scigraph.utils.config import settings
+from scigraph.utils.cache import ResponseCache
+from scigraph.utils.exceptions import APIError, RateLimitError
 
 cache = ResponseCache()
 result = cache.get("openalex:work:W123")

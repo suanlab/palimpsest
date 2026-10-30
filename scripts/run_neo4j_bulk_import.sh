@@ -13,9 +13,9 @@ set -euo pipefail
 #     author_nodes.parquet   (deduplicated)
 #     field_nodes.parquet     (deduplicated)
 
-IMPORT_DIR="/home/suan/Projects/research/data/processed/neo4j_import"
-NEO4J_IMPORT="/home/suan/Projects/research/data/neo4j/import"
-NEO4J_DATA="/home/suan/Projects/research/data/neo4j/data"
+IMPORT_DIR="/home/suan/Projects/scigraph/data/processed/neo4j_import"
+NEO4J_IMPORT="/home/suan/Projects/scigraph/data/neo4j/import"
+NEO4J_DATA="/home/suan/Projects/scigraph/data/neo4j/data"
 
 echo "=== Step 1: Symlink import directories ==="
 mkdir -p "$NEO4J_IMPORT"

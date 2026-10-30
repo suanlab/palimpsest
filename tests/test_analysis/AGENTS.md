@@ -4,7 +4,7 @@
 # test_analysis
 
 ## Purpose
-Tests for `palimpsest.analysis` — AI adoption detection and retraction contamination propagation.
+Tests for `scigraph.analysis` — AI adoption detection and retraction contamination propagation.
 
 ## Key Files
 
@@ -31,8 +31,8 @@ uv run pytest tests/test_analysis/test_retraction_propagation.py -k contaminatio
 ## Dependencies
 
 ### Internal
-- `palimpsest.analysis.ai_penetration`, `palimpsest.analysis.retraction_propagation`
-- `palimpsest.networks.citation` — graph fixtures built on `CitationNetwork`
+- `scigraph.analysis.ai_penetration`, `scigraph.analysis.retraction_propagation`
+- `scigraph.networks.citation` — graph fixtures built on `CitationNetwork`
 
 ### External
 - `pytest`, `networkx`, `pandas`

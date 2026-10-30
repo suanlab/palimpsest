@@ -39,7 +39,7 @@ class CitationIntent(Enum):
 ## Dependencies
 
 ### Internal
-- `palimpsest.data.semantic_scholar` — Semantic Scholar API client for citation contexts
+- `scigraph.data.semantic_scholar` — Semantic Scholar API client for citation contexts
 
 ### External
 - (No additional external dependencies beyond the data client)

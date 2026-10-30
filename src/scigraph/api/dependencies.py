@@ -10,7 +10,7 @@ from neo4j.exceptions import Neo4jError
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from palimpsest.utils.config import settings
+from scigraph.utils.config import settings
 
 logger = logging.getLogger(__name__)
 

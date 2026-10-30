@@ -1,4 +1,4 @@
-# Palimpsest API — Caddy reverse proxy with auto-HTTPS via Let's Encrypt.
+# SciGraph API — Caddy reverse proxy with auto-HTTPS via Let's Encrypt.
 #
 # Install (Ubuntu 22.04+):
 #   sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https

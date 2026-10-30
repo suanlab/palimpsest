@@ -1,7 +1,7 @@
 <!-- Parent: ../AGENTS.md -->
 <!-- Generated: 2026-04-04 | Updated: 2026-04-04 -->
 
-# AGENTS.md — src/palimpsest/data/
+# AGENTS.md — src/scigraph/data/
 
 **Scope**: External API clients for scholarly data acquisition.
 
