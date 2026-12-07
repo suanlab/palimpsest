@@ -99,7 +99,8 @@ def fig0() -> None:
     main = d["main"]
     cohorts = [r["cohort"] for r in main]
     ticks = [1980, 1990, 2000, 2010]
-    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE_W, 3.3), layout="constrained",
+    # Slightly under DOUBLE_W: panel b's direct labels extend past the axes.
+    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE_W - 0.15, 3.3), layout="constrained",
                              gridspec_kw={"width_ratios": [1, 1.2, 1.1]})
 
     ax = axes[0]
@@ -224,8 +225,6 @@ def fig1() -> None:
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("R = frontier tail share ÷ control tail share")
     ax.set_title("b  Tail ratio across definitions")
-    fig.text(0.53, -0.04, "* Uninformative screen: flags 3% of papers, no enrichment in the "
-             "top 1%. Bars: 95% bootstrap CI over citing papers.", fontsize=6, color=INK_2)
     fig.tight_layout(w_pad=1.5)
     savefig(fig, "fig1_core_capture")
 
