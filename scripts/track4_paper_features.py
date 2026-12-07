@@ -44,6 +44,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-citing-year", type=int, default=2023)
     parser.add_argument("--memory-limit", default="36GB")
     parser.add_argument("--threads", type=int, default=48)
+    parser.add_argument("--reuse-edges", action="store_true",
+                        help="keep the existing edges table (already deduplicated)")
     return parser.parse_args()
 
 
@@ -70,12 +72,14 @@ def main() -> None:
         con.execute(sql)
         logger.info("%s done in %.0fs", name, time.time() - started)
 
+    # papers.parquet repeats ~0.7M works as identical rows; DISTINCT keeps one so
+    # that the joins below do not double those papers' outdeg and indeg.
     # All papers, slim projection with integer ids (needed for citing-year lookup).
     step(
         "p_all",
         f"""
         CREATE OR REPLACE TABLE p_all AS
-        SELECT CAST(substr(openalex_id, 2) AS BIGINT) AS id,
+        SELECT DISTINCT CAST(substr(openalex_id, 2) AS BIGINT) AS id,
                CAST(year AS SMALLINT) AS year
         FROM read_parquet('{papers}')
         WHERE openalex_id LIKE 'W%' AND year IS NOT NULL
@@ -86,7 +90,7 @@ def main() -> None:
         "cohort",
         f"""
         CREATE OR REPLACE TABLE cohort AS
-        SELECT CAST(substr(openalex_id, 2) AS BIGINT) AS id,
+        SELECT DISTINCT CAST(substr(openalex_id, 2) AS BIGINT) AS id,
                CAST(year AS SMALLINT) AS year,
                primary_field_name AS field,
                doi IS NOT NULL AS has_doi,
@@ -97,16 +101,17 @@ def main() -> None:
         """,
     )
     # Integer edge list, deduplicated, self-loops removed.
-    step(
-        "edges",
-        f"""
-        CREATE OR REPLACE TABLE edges AS
-        SELECT DISTINCT CAST(substr(citing_id, 2) AS BIGINT) AS citing,
-                        CAST(substr(cited_id, 2) AS BIGINT) AS cited
-        FROM read_parquet('{citations}')
-        WHERE citing_id LIKE 'W%' AND cited_id LIKE 'W%' AND citing_id <> cited_id
-        """,
-    )
+    if not args.reuse_edges:
+        step(
+            "edges",
+            f"""
+            CREATE OR REPLACE TABLE edges AS
+            SELECT DISTINCT CAST(substr(citing_id, 2) AS BIGINT) AS citing,
+                            CAST(substr(cited_id, 2) AS BIGINT) AS cited
+            FROM read_parquet('{citations}')
+            WHERE citing_id LIKE 'W%' AND cited_id LIKE 'W%' AND citing_id <> cited_id
+            """,
+        )
     step(
         "outdeg",
         """

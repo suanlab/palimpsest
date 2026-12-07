@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 """Track 4 pilot: how concentrated is citation influence, and is it changing?
 
-Reads data/processed/track4/paper_features.parquet (track4_paper_features.py) and
-reports, per 5-year publication cohort and for three sample definitions:
+Reads data/processed/track4/citation_histogram.parquet (track4_histogram.py: exact
+(window, sample level, OpenAlex type, field, year, citations) counts) and reports,
+per 5-year publication cohort and sample:
 
-    all          every OpenAlex work in the cohort
-    doi          works with a DOI
-    article      DOI and >= 1 indexed reference (proxy for research articles,
-                 since the snapshot has no OpenAlex `type` column)
+    all               every OpenAlex work in the cohort
+    doi               works with a DOI
+    proxy_article     DOI and >= 1 indexed reference (the pre-type proxy)
+    type_article      OpenAlex type 'article', not paratext
+    type_article_doi  ... with a DOI
+    main              ... with a DOI and >= 1 indexed reference: the eligible set of
+                      the M1-M3 analyses
+    main_strict       ... with >= 10 indexed references
 
 the share of uncited works, works with < 5 citations, the citation share held by
 the top 1% / top 10% / bottom 50%, and the Gini coefficient, using a fixed
 citation window (10 years for cohorts <= 2013, 5 years up to 2018) so that
 cohorts are comparable. A field-normalised variant ranks papers within
-(field, year) before taking the top 1%.
+(field, year) before taking the top 1%. For `main` it also reports the same
+statistics per field and without Computer Science.
 
 Usage:
     uv run python scripts/track4_concentration_pilot.py
@@ -39,9 +45,14 @@ OUT_DIR = ROOT / "data" / "processed" / "track4"
 
 SAMPLES = {
     "all": "TRUE",
-    "doi": "has_doi",
-    "article": "has_doi AND outdeg >= 1",
+    "doi": "level >= 1",
+    "proxy_article": "level >= 2",
+    "type_article": "oa_type = 'article'",
+    "type_article_doi": "oa_type = 'article' AND level >= 1",
+    "main": "oa_type = 'article' AND level >= 2",
+    "main_strict": "oa_type = 'article' AND level = 3",
 }
+MAIN = SAMPLES["main"]
 WINDOWS = {"indeg_10y": 2013, "indeg_5y": 2018}
 
 
@@ -88,13 +99,13 @@ def cohort_stats(
 ) -> list[dict[str, object]]:
     """Concentration statistics per 5-year cohort for one window and sample.
 
-    Aggregates to a (field, year, citations) histogram in DuckDB, then computes
-    exact statistics in pandas; no per-paper window functions are needed.
+    Collapses the stored histogram to (field, year, citations) in DuckDB, then
+    computes exact statistics in pandas; no per-paper window functions are needed.
     """
     hist = con.execute(
         f"""
-        SELECT coalesce(field, '?') AS field, year, {col} AS c, count(*) AS k
-        FROM feats WHERE year <= {max_year} AND {where}
+        SELECT field, year, c, sum(k) AS k
+        FROM hist WHERE "window" = '{col}' AND year <= {max_year} AND {where}
         GROUP BY ALL
         """
     ).df()
@@ -127,6 +138,26 @@ def cohort_stats(
     return rows
 
 
+def field_trends(
+    con: duckdb.DuckDBPyConnection, col: str, max_year: int
+) -> dict[str, list[dict[str, object]]]:
+    """Per-field cohort statistics for the main sample."""
+    hist = con.execute(
+        f"""
+        SELECT field, year - (year - 1980) % 5 AS cohort, c, sum(k) AS k
+        FROM hist WHERE "window" = '{col}' AND year <= {max_year} AND {MAIN}
+        GROUP BY ALL
+        """
+    ).df()
+    return {
+        str(field): [
+            {"cohort": int(cohort), **_group_stats(h[["c", "k"]])}
+            for cohort, h in g.groupby("cohort")
+        ]
+        for field, g in hist.groupby("field")
+    }
+
+
 def main() -> None:
     """Entry point."""
     args = parse_args()
@@ -136,26 +167,30 @@ def main() -> None:
     con.execute(f"SET threads={args.threads}")
     con.execute(f"SET temp_directory='{OUT_DIR / 'duckdb_tmp'}'")
     con.execute(
-        f"CREATE VIEW feats AS SELECT * FROM '{OUT_DIR / 'paper_features.parquet'}'"
+        f"CREATE TABLE hist AS SELECT * FROM '{OUT_DIR / 'citation_histogram.parquet'}'"
     )
 
-    results: dict[str, dict[str, list[dict[str, object]]]] = {}
+    results: dict[str, dict[str, object]] = {}
     for col, max_year in WINDOWS.items():
         results[col] = {}
         for name, where in SAMPLES.items():
             logger.info("Computing %s / %s", col, name)
             results[col][name] = cohort_stats(con, col, max_year, where)
+        results[col]["main_excl_cs"] = cohort_stats(
+            con, col, max_year, f"{MAIN} AND field <> 'Computer Science'"
+        )
+        results[col]["main_by_field"] = field_trends(con, col, max_year)
 
     out = OUT_DIR / "concentration_pilot.json"
     out.write_text(json.dumps(results, indent=2, default=float))
     logger.info("Wrote %s", out)
 
     for col in WINDOWS:
-        for name in SAMPLES:
+        for name in [*SAMPLES, "main_excl_cs"]:
             print(f"\n== {col} / {name} ==")
             print(f"{'cohort':>6} {'n(M)':>7} {'uncit':>6} {'<5':>6} {'top1':>6} "
                   f"{'top10':>6} {'bot50':>6} {'t1fn':>6} {'gini':>5}")
-            for r in results[col][name]:
+            for r in results[col][name]:  # type: ignore[union-attr]
                 print(
                     f"{r['cohort']:>6} {r['n'] / 1e6:>7.2f} {r['uncited']:>6.1%} "
                     f"{r['lt5']:>6.1%} {r['top1']:>6.1%} {r['top10']:>6.1%} "

@@ -17,6 +17,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import logging
 from pathlib import Path
 
@@ -30,11 +31,22 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "processed" / "track4"
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse CLI arguments."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--memory-limit", default="36GB")
+    parser.add_argument("--threads", type=int, default=48)
+    return parser.parse_args()
+
+
 def main() -> None:
     """Entry point."""
+    args = parse_args()
     setup_logging("INFO")
     con = duckdb.connect()
-    con.execute("SET memory_limit='36GB'; SET threads=48")
+    con.execute(f"SET memory_limit='{args.memory_limit}'; SET threads={args.threads}")
+    con.execute(f"SET temp_directory='{OUT_DIR / 'duckdb_tmp'}'")
+    con.execute("SET preserve_insertion_order=false")
     feats = OUT_DIR / "paper_features.parquet"
     out = OUT_DIR / "citation_histogram.parquet"
     types = OUT_DIR / "work_types.parquet"
